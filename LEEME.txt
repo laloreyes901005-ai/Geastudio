@@ -1,0 +1,12 @@
+GEA STUDIO - Registro de matrículas (uso administrativo, sin costo)
+
+- index.html  Estructura y textos.
+- styles.css  Diseño visual. Lo que puede cambiar ChatGPT.
+- config.js   Lista de cursos del formulario.
+- app.js      Lógica (guardar, buscar, CSV). No modificar.
+- logo.png / favicon.png
+
+Los registros y las fotos del DNI se guardan en el navegador de quien usa la página (no en un servidor). Las fotos NO van en el CSV.
+Descarga el CSV con frecuencia como respaldo.
+Sube TODOS los archivos juntos a GitHub Pages.
+Pauta para ChatGPT: 'Mejora solo styles.css, sin cambiar los id, name ni las clases usadas por app.js.'
