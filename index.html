@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gea Studio · Registro de matrículas</title>
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="logo" href="#inicio"><img src="logo.png" alt="" width="44" height="44"><span>Gea Studio</span></a>
+  <button class="burger" id="bg" aria-label="Menú" aria-expanded="false">☰</button>
+  <nav id="menu"><a href="#inicio">Inicio</a><a href="#cursos">Cursos</a><a href="#matricula">Matrícula</a><a href="#registros">Registros</a><span class="badge">Uso administrativo</span></nav>
+ </div>
+</header>
+<section class="hero" id="inicio">
+ <div class="petals" id="petals" aria-hidden="true"></div>
+ <div class="wrap hero-in">
+  <div class="intro">
+   <h1><span>Belleza,</span> <span>bienestar</span> <span>y armonía</span></h1>
+   <p>Registro de matrículas de Gea Studio. Registra, busca y exporta, sin costo.</p>
+   <div class="cta"><a class="btn gold" href="#matricula">Nueva matrícula</a><a class="btn ghost light" href="#registros">Ver registros</a></div>
+  </div>
+  <div class="medal" id="medal">
+   <svg viewBox="0 0 400 400" aria-hidden="true"><circle class="o1" cx="200" cy="200" r="178"/><g class="spin"><circle class="o2" cx="200" cy="200" r="194"/><circle class="sun" cx="200" cy="6" r="5"/></g></svg>
+   <img src="logo.png" alt="Gea Studio, estética integral" width="320" height="320">
+  </div>
+ </div>
+</section>
+<div class="wrap quick">
+ <a href="#matricula"><b>✍️ Nueva matrícula</b><small>Registrar un alumno</small></a>
+ <a href="#registros"><b>📋 Ver registros</b><small>Buscar y revisar</small></a>
+ <a href="#registros" id="qcsv"><b>⬇️ Descargar CSV</b><small>Respaldo en Excel</small></a>
+ <a href="#cursos"><b>🌹 Cursos</b><small>Áreas disponibles</small></a>
+</div>
+<section id="cursos" class="wrap sec"><h2>Nuestros cursos</h2><div class="areas" id="areas"></div></section>
+<main class="wrap sec" id="matricula">
+ <h2>Nueva matrícula</h2>
+ <p class="lead">Registro interno de alumnos. Sin costo.</p>
+
+ <div class="msgban"><b id="bt"></b><span id="bm"></span></div>
+ <form id="f" novalidate>
+  <div class="two">
+   <label>Nombre y apellidos<input name="nombre" required autocomplete="off"></label>
+   <label>Documento de identidad<input name="doc" required autocomplete="off"></label>
+  </div>
+  <div class="two">
+   <label>Fecha de nacimiento<input type="date" name="nac"></label>
+   <label>Teléfono / WhatsApp<input type="tel" name="tel" required placeholder="Código de área y número, sin 0 ni 15"></label>
+  </div>
+  <div class="two">
+   <label>Foto del DNI (frente)<input type="file" id="dnif" accept="image/*"></label>
+   <label>Foto del DNI (dorso)<input type="file" id="dnid" accept="image/*"></label>
+  </div>
+  <p class="note">Opcional. Las fotos se guardan solo en este dispositivo; pide el consentimiento del alumno.</p>
+  <label>Correo electrónico<input type="email" name="mail"></label>
+  <div class="two">
+   <label>Curso<select name="curso" id="sel" required></select></label>
+   <label>Horario<select name="hor"><option>Mañana</option><option>Tarde</option><option>Noche</option><option>Fin de semana</option></select></label>
+  </div>
+  <label>Observaciones<textarea name="obs" rows="2" placeholder="Opcional"></textarea></label>
+  <p id="err" role="alert"></p>
+  <div class="acts"><button class="btn" type="submit" id="send">Registrar matrícula</button><button class="btn ghost" type="button" id="cancel" hidden>Cancelar edición</button></div>
+ </form>
+
+ <div id="okban" class="okban" role="status" hidden></div>
+
+ <section class="reg" id="registros">
+  <div class="regbar">
+   <h2>Matrículas registradas <small id="cnt"></small></h2>
+   <input id="q" type="search" placeholder="Buscar por nombre, documento o curso">
+   <div class="acts"><button class="btn sm" id="csv" type="button">Descargar CSV</button><button class="btn sm" id="bk" type="button">Guardar copia completa</button><button class="btn sm ghost" id="rs" type="button">Restaurar copia</button><input type="file" id="rsf" accept=".json,application/json" hidden></div>
+  </div>
+  <div class="scroll"><table><thead><tr><th>Fecha</th><th>Nombre</th><th>Documento</th><th>Curso</th><th>Horario</th><th>Teléfono</th><th>DNI</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p id="empty" class="lead">Todavía no hay matrículas registradas.</p>
+  <p class="note">Los registros se guardan solo en este navegador y dispositivo. Usa «Guardar copia completa» con frecuencia: incluye las fotos y se puede restaurar. Guarda ese archivo en un lugar privado.</p>
+ </section>
+</main>
+<dialog id="dlg"><div class="dh"><b>Fotos del DNI</b><button type="button" class="del" id="dx">Cerrar</button></div><div id="dbody"></div></dialog>
+<footer>
+ <div class="wrap foot"><div><a class="logo" href="#inicio"><img src="logo.png" alt="" width="44" height="44"><span>Gea Studio</span></a><p>Belleza · Bienestar · Armonía</p></div><div><b>Enlaces</b><p><a href="#cursos">Cursos</a><br><a href="#matricula">Matrícula</a><br><a href="#registros">Registros</a></p></div></div>
+ <div class="wrap legal">Uso administrativo interno. Los registros se guardan solo en este navegador; descarga el CSV como respaldo. © Gea Studio</div>
+</footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
